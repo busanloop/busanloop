@@ -5,42 +5,131 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("posts")).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );
+
+const sections = [
+  {
+    id: "field-notes",
+    label: "현장 기록",
+    description: "직접 참여한 프로그램에서 무엇을 봤고, 어떤 연결이 남았는지 기록합니다.",
+    posts: posts.filter((post) =>
+      post.data.category?.trim() === "현장 기록" ||
+      ["tokyo-five-days-later", "title-why-im-flying-to-tokyo-today"].includes(post.id)
+    ),
+  },
+  {
+    id: "participation-guides",
+    label: "참여 가이드",
+    description: "어떤 팀에게 맞는지, 어떻게 신청하고 무엇을 준비할지 정리합니다.",
+    posts: posts.filter((post) => post.data.category?.trim() === "참여 가이드"),
+  },
+  {
+    id: "organizer-notes",
+    label: "운영 노트",
+    description: "참가자 모집부터 현지 미팅, 귀국 후 후속 연결까지 운영하는 방법을 남깁니다.",
+    posts: posts.filter((post) => post.data.category?.trim() === "운영 노트"),
+  },
+];
+
+const featured = [
+  { label: "2026 도쿄 현장 기록", post: posts.find((post) => post.id === "tokyo-five-days-later") },
+  {
+    label: "2027 도쿄 참여 가이드",
+    post: posts.find((post) => post.id.startsWith("sushi-tech-tokyo-2027-") &&
+      post.data.category === "참여 가이드"),
+  },
+];
 ---
 
 <Base>
-  <header>
-    <h1><a href="/">busanloop</a></h1>
-    <p>People, startups, and the city of Busan.</p>
-  </header>
-  <ul class="post-list">
-    {
-      posts.map((post) => (
-        <li class="post-item">
-          <div class="post-meta-line">
-            <span>{post.data.author}</span>
-            <span class="dot">&middot;</span>
-            <span>
-              {new Date(post.data.date).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
-            {post.data.category && (
-              <>
+  <main lang="ko">
+    <header class="home-header">
+      <h1><a href="/">BUSAN LOOP</a></h1>
+      <nav aria-label="블로그 메뉴">
+        {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
+      <div class="home-intro">
+        <p class="since" lang="en">Since 2015 · Busan, Korea</p>
+        <h2>부산에서 세계로, 세계에서 다시 부산으로.</h2>
+        <p>2015년 해운대에서 시작한 BUSAN LOOP. 선전·도쿄·샌프란시스코에서 직접 참여한 프로그램을 기록하고, 한국 스타트업이 다음 현장에 함께할 방법을 소개합니다.</p>
+      </div>
+    </header>
+
+    <section class="featured" aria-label="도쿄에서 시작하는 이야기">
+      {featured.map(({ label, post }) => post && (
+        <a class="featured-card" href={`/posts/${post.id}`}>
+          <span>{label}</span>
+          <strong>{post.data.title}</strong>
+        </a>
+      ))}
+    </section>
+
+    {sections.map((section) => (
+      <section class="home-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.label}</h2>
+        <p>{section.description}</p>
+        <ul>
+          {section.posts.map((post) => <li><a href={`/posts/${post.id}`}>{post.data.title}</a></li>)}
+        </ul>
+      </section>
+    ))}
+
+    <section class="home-section" aria-labelledby="archive-title">
+      <h2 id="archive-title">전체 글</h2>
+      <ul class="post-list">
+        {
+          posts.map((post) => (
+            <li class="post-item">
+              <div class="post-meta-line">
+                <span>{post.data.author}</span>
                 <span class="dot">&middot;</span>
-                <span>{post.data.category}</span>
-              </>
-            )}
-          </div>
-          <a href={`/posts/${post.id}`}>
-            <div class="post-title">{post.data.title}</div>
-          </a>
-          {post.data.subtitle && (
-            <div class="post-subtitle-preview">{post.data.subtitle}</div>
-          )}
-        </li>
-      ))
-    }
-  </ul>
+                <span>
+                  {new Date(post.data.date).toLocaleDateString("en-US", {
+                    year: "numeric", month: "long", day: "numeric",
+                  })}
+                </span>
+                {post.data.category && (
+                  <>
+                    <span class="dot">&middot;</span>
+                    <span>{post.data.category}</span>
+                  </>
+                )}
+              </div>
+              <a href={`/posts/${post.id}`}>
+                <div class="post-title">{post.data.title}</div>
+              </a>
+              {post.data.subtitle && (
+                <div class="post-subtitle-preview">{post.data.subtitle}</div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
 </Base>
+
+<style>
+  .home-header { padding-bottom: 2rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .9rem; }
+  nav a, .home-section > ul:not(.post-list) a {
+    color: #a8c4e0;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  nav a { font-size: .85rem; }
+  .home-intro { margin-top: 2rem; }
+  .home-intro p, .home-section > p { color: #b0b0b0; }
+  .home-intro .since { color: #a8c4e0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+  .home-intro h2 { color: #f0f0f0; font-size: clamp(1.5rem, 4.8vw, 2.15rem); line-height: 1.45; margin: .4rem 0 .6rem; }
+  .home-intro p:last-child { font-size: .95rem; }
+  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .featured-card { display: flex; flex-direction: column; gap: .3rem; border: 1px solid #464646; border-radius: .35rem; padding: .9rem; }
+  .featured-card span { color: #a8c4e0; font-size: .75rem; }
+  .featured-card strong { color: #f0f0f0; line-height: 1.45; }
+  .home-section { margin-top: 2rem; scroll-margin-top: 1rem; }
+  .home-section h2 { color: #f0f0f0; font-size: 1.2rem; }
+  .home-section > p { font-size: .9rem; }
+  .home-section > ul:not(.post-list) { padding-left: 1.15rem; margin-top: .45rem; }
+  .post-list { margin-top: .7rem; }
+  @media (max-width: 520px) { .featured { grid-template-columns: 1fr; } }
+</style>
