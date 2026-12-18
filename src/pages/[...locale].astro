@@ -2,6 +2,12 @@
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }, { params: { locale: "en" } }];
+}
+
+const en = Astro.params.locale === "en";
+const t = (ko: string, english: string) => en ? english : ko;
 const posts = (await getCollection("posts")).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );
@@ -9,8 +15,8 @@ const posts = (await getCollection("posts")).sort(
 const sections = [
   {
     id: "field-notes",
-    label: "현장 기록",
-    description: "직접 참여한 프로그램에서 무엇을 봤고, 어떤 연결이 남았는지 기록합니다.",
+    label: t("현장 기록", "Field Notes"),
+    description: t("직접 참여한 프로그램에서 무엇을 봤고, 어떤 연결이 남았는지 기록합니다.", "Firsthand notes from programs we attended: what we saw and which connections lasted."),
     posts: posts.filter((post) =>
       post.data.category?.trim() === "현장 기록" ||
       ["tokyo-five-days-later", "title-why-im-flying-to-tokyo-today"].includes(post.id)
@@ -18,22 +24,22 @@ const sections = [
   },
   {
     id: "participation-guides",
-    label: "참여 가이드",
-    description: "어떤 팀에게 맞는지, 어떻게 신청하고 무엇을 준비할지 정리합니다.",
+    label: t("참여 가이드", "Participation Guides"),
+    description: t("어떤 팀에게 맞는지, 어떻게 신청하고 무엇을 준비할지 정리합니다.", "Find out who each program is for, how to apply, and what to prepare."),
     posts: posts.filter((post) => post.data.category?.trim() === "참여 가이드"),
   },
   {
     id: "organizer-notes",
-    label: "운영 노트",
-    description: "참가자 모집부터 현지 미팅, 귀국 후 후속 연결까지 운영하는 방법을 남깁니다.",
+    label: t("운영 노트", "Organizer Notes"),
+    description: t("참가자 모집부터 현지 미팅, 귀국 후 후속 연결까지 운영하는 방법을 남깁니다.", "How we bring participants together, arrange meetings on the ground, and follow up back home."),
     posts: posts.filter((post) => post.data.category?.trim() === "운영 노트"),
   },
 ];
 
 const featured = [
-  { label: "2026 도쿄 현장 기록", post: posts.find((post) => post.id === "tokyo-five-days-later") },
+  { label: t("2026 도쿄 현장 기록", "Tokyo 2026: Field Note"), post: posts.find((post) => post.id === "tokyo-five-days-later") },
   {
-    label: "2027 도쿄 참여 가이드",
+    label: t("2027 도쿄 참여 가이드", "Tokyo 2027: Participation Guide"),
     post: posts.find((post) => post.id.startsWith("sushi-tech-tokyo-2027-") &&
       post.data.category === "참여 가이드"),
   },
@@ -41,20 +47,21 @@ const featured = [
 ---
 
 <Base>
-  <main lang="ko">
+  <main lang={t("ko", "en")}>
     <header class="home-header">
-      <h1><a href="/">BUSAN LOOP</a></h1>
-      <nav aria-label="블로그 메뉴">
+      <h1><a href={t("/", "/en/")}>BUSAN LOOP</a></h1>
+      <nav aria-label={t("블로그 메뉴", "Blog menu")}>
         {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+        <a class="language-link" href={t("/en/", "/")} lang={t("en", "ko")} hreflang={t("en", "ko")}>{t("English", "한국어")}</a>
       </nav>
       <div class="home-intro">
         <p class="since" lang="en">Since 2015 · Busan, Korea</p>
-        <h2>부산에서 세계로, 세계에서 다시 부산으로.</h2>
-        <p>2015년 해운대에서 시작한 BUSAN LOOP. 선전·도쿄·샌프란시스코에서 직접 참여한 프로그램을 기록하고, 한국 스타트업이 다음 현장에 함께할 방법을 소개합니다.</p>
+        <h2>{t("부산에서 세계로, 세계에서 다시 부산으로.", "From Busan to the world and back again.")}</h2>
+        <p>{t("2015년 해운대에서 시작한 BUSAN LOOP. 선전·도쿄·샌프란시스코에서 직접 참여한 프로그램을 기록하고, 한국 스타트업이 다음 현장에 함께할 방법을 소개합니다.", "BUSAN LOOP began in Haeundae in 2015. We share firsthand accounts of programs in Shenzhen, Tokyo, and San Francisco, and help Korean startups find their way to the next one.")}</p>
       </div>
     </header>
 
-    <section class="featured" aria-label="도쿄에서 시작하는 이야기">
+    <section class="featured" aria-label={t("도쿄에서 시작하는 이야기", "Start with Tokyo")}>
       {featured.map(({ label, post }) => post && (
         <a class="featured-card" href={`/posts/${post.id}`}>
           <span>{label}</span>
@@ -74,7 +81,8 @@ const featured = [
     ))}
 
     <section class="home-section" aria-labelledby="archive-title">
-      <h2 id="archive-title">전체 글</h2>
+      <h2 id="archive-title">{t("전체 글", "All Posts")}</h2>
+      {en && <p>Posts are listed in their original languages.</p>}
       <ul class="post-list">
         {
           posts.map((post) => (
@@ -117,6 +125,7 @@ const featured = [
     text-underline-offset: .22em;
   }
   nav a { font-size: .85rem; }
+  .language-link { margin-inline-start: auto; }
   .home-intro { margin-top: 2rem; }
   .home-intro p, .home-section > p { color: #b0b0b0; }
   .home-intro .since { color: #a8c4e0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
