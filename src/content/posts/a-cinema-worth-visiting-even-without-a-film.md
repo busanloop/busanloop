@@ -1,7 +1,7 @@
 ---
 title: "영화가 없는 날에도 가고 싶은 극장"
 subtitle: "용산 아이파크몰에서 생각한 부산의 커뮤니티 하우스"
-date: 2026-12-20
+date: December 20, 2026
 issue: "YONGSAN FIELD NOTES 01"
 author: "Gray"
 category: "현장 기록"
