@@ -12,77 +12,64 @@ const posts = (await getCollection("posts")).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );
 
-const sections = [
-  {
-    id: "field-notes",
-    label: t("현장 기록", "Field Notes"),
-    description: t("직접 참여한 프로그램에서 무엇을 봤고, 어떤 연결이 남았는지 기록합니다.", "Firsthand notes from programs we attended: what we saw and which connections lasted."),
-    posts: posts.filter((post) =>
-      post.data.category?.trim() === "현장 기록" ||
-      ["tokyo-five-days-later", "title-why-im-flying-to-tokyo-today"].includes(post.id)
-    ),
-  },
-  {
-    id: "participation-guides",
-    label: t("참여 가이드", "Participation Guides"),
-    description: t("어떤 팀에게 맞는지, 어떻게 신청하고 무엇을 준비할지 정리합니다.", "Find out who each program is for, how to apply, and what to prepare."),
-    posts: posts.filter((post) => post.data.category?.trim() === "참여 가이드"),
-  },
-  {
-    id: "organizer-notes",
-    label: t("운영 노트", "Organizer Notes"),
-    description: t("참가자 모집부터 현지 미팅, 귀국 후 후속 연결까지 운영하는 방법을 남깁니다.", "How we bring participants together, arrange meetings on the ground, and follow up back home."),
-    posts: posts.filter((post) => post.data.category?.trim() === "운영 노트"),
-  },
-];
+const recommended = [
+  { id: "the-bifc2-22nd-floor-lounge-as-a-third-place-for-connection", label: t("오피스 · 운영 사례", "Office · Operations"), title: t("BIFCⅡ 22층 라운지, 연결을 만드는 제3의 공간", "BIFC II: A Third Place on the 22nd Floor"), summary: t("공용 라운지가 입주사의 관계를 만드는 공간이 되려면 무엇이 필요한가.", "What does it take for a shared office lounge to help tenants build relationships?") },
+  { id: "spaces-that-can-remain-empty", label: t("오피스 · 자산 전략", "Office · Asset Strategy"), title: t("비워둘 수 있는 공간", "Spaces That Can Remain Empty"), summary: t("공간을 당장 채우는 것과 좋은 쓰임을 기다리는 것의 차이.", "The difference between filling a space now and waiting for a better use.") },
+  { id: "what-we-share-at-the-bathhouse", label: t("웰니스 · 현장 기록", "Wellness · Field Note"), title: t("탕에 함께 앉는다는 것", "What We Share at the Bathhouse"), summary: t("샌프란시스코와 일본, 광안리의 목욕탕에서 본 체류와 재방문의 이유.", "What bathhouses in San Francisco, Japan, and Gwangalli reveal about why people stay and return.") },
+].filter(({ id }) => posts.some((post) => post.id === id));
 
-const featured = [
-  { label: t("2026 도쿄 현장 기록", "Tokyo 2026: Field Note"), post: posts.find((post) => post.id === "tokyo-five-days-later") },
-  {
-    label: t("2027 도쿄 참여 가이드", "Tokyo 2027: Participation Guide"),
-    post: posts.find((post) => post.id.startsWith("sushi-tech-tokyo-2027-") &&
-      post.data.category === "참여 가이드"),
-  },
+const lenses = [
+  { title: t("입지와 동선", "Location & Circulation"), detail: t("사람은 어디서 들어와 어디에 머무는가?", "Where do people enter, and where do they stay?") },
+  { title: t("임차인과 콘텐츠", "Tenants & Programming"), detail: t("무엇이 첫 방문을 만들고, 다시 올 이유를 주는가?", "What brings people in once, and what brings them back?") },
+  { title: t("운영과 수익 구조", "Operations & Economics"), detail: t("운영자가 지속할 수 있는 비용과 매출 구조인가?", "Can the operator sustain the concept at its real costs and revenues?") },
 ];
 ---
 
 <Base>
   <main lang={t("ko", "en")}>
     <header class="home-header">
-      <h1><a href={t("/", "/en/")}>BUSAN LOOP</a></h1>
-      <nav aria-label={t("블로그 메뉴", "Blog menu")}>
-        {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      <div class="brand-row">
+        <a class="brand" href={t("/", "/en/")}>BUSAN LOOP</a>
         <a class="language-link" href={t("/en/", "/")} lang={t("en", "ko")} hreflang={t("en", "ko")}>{t("English", "한국어")}</a>
+      </div>
+      <nav aria-label={t("블로그 메뉴", "Blog menu")}>
+        <a href="#featured">{t("대표 글", "Selected Reading")}</a>
+        <a href="#analysis">{t("분석 관점", "How I Analyze")}</a>
+        <a href="#archive">{t("전체 글", "Archive")}</a>
       </nav>
       <div class="home-intro">
-        <p class="since" lang="en">Since 2015 · Busan, Korea</p>
-        <h2>{t("부산에서 세계로, 세계에서 다시 부산으로.", "From Busan to the world and back again.")}</h2>
-        <p>{t("2015년 해운대에서 시작한 BUSAN LOOP. 선전·도쿄·샌프란시스코에서 직접 참여한 프로그램을 기록하고, 한국 스타트업이 다음 현장에 함께할 방법을 소개합니다.", "BUSAN LOOP began in Haeundae in 2015. We share firsthand accounts of programs in Shenzhen, Tokyo, and San Francisco, and help Korean startups find their way to the next one.")}</p>
+        <p class="since">{t("상업용 부동산 현장 노트 · 부산에서 2015년 시작", "Commercial Real Estate Field Notes · From Busan, Since 2015")}</p>
+        <h1>{t("사람이 다시 찾는 공간의 조건", "What Brings People Back to a Place?")}</h1>
+        <p class="lede">{t("부산을 기반으로 상업용 부동산을 직접 보고, 운영의 관점에서 읽습니다. 리테일·오피스·웰니스 공간을 걸으며 입지와 동선, 임차인과 콘텐츠, 운영과 수익 구조를 살펴봅니다.", "Based in Busan, I visit commercial properties and look at them through an operator’s lens. I study how location, circulation, tenants, programming, and economics shape retail, office, and wellness spaces.")}</p>
+        <p class="byline">{t("글 · 그레이 김", "By Gray Kim")}</p>
       </div>
     </header>
 
-    <section class="featured" aria-label={t("도쿄에서 시작하는 이야기", "Start with Tokyo")}>
-      {featured.map(({ label, post }) => post && (
-        <a class="featured-card" href={`/posts/${post.id}`}>
-          <span>{label}</span>
-          <strong>{post.data.title}</strong>
-        </a>
-      ))}
+    <section class="home-section" id="featured" aria-labelledby="featured-title">
+      <p class="section-kicker">01 / {t("대표 글", "Selected Reading")}</p>
+      <h2 id="featured-title">{t("공간을 운영한다는 것", "What It Takes to Run a Place")}</h2>
+      <div class="card-grid">
+        {recommended.map(({ id, label, title, summary }) => (
+          <a class="featured-card" href={`/posts/${id}`}>
+            <span>{label}</span><strong>{title}</strong><small>{summary}</small>
+          </a>
+        ))}
+      </div>
     </section>
 
-    {sections.map((section) => (
-      <section class="home-section" id={section.id} aria-labelledby={`${section.id}-title`}>
-        <h2 id={`${section.id}-title`}>{section.label}</h2>
-        <p>{section.description}</p>
-        <ul>
-          {section.posts.map((post) => <li><a href={`/posts/${post.id}`}>{post.data.title}</a></li>)}
-        </ul>
-      </section>
-    ))}
+    <section class="home-section" id="analysis" aria-labelledby="analysis-title">
+      <p class="section-kicker">02 / {t("분석 관점", "How I Analyze")}</p>
+      <h2 id="analysis-title">{t("현장에서 묻는 세 가지", "Three Questions I Ask on Site")}</h2>
+      <dl class="lens-grid">
+        {lenses.map(({ title, detail }) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+      </dl>
+      <p class="editorial-note">{t("현장에서 본 사실과 제 해석을 구분합니다. 매출이나 운영 성과를 확인하지 못했다면 가설로 남깁니다.", "I separate what I observe from what I infer. When I can’t verify sales or operating performance, I treat my conclusions as hypotheses.")}</p>
+    </section>
 
-    <section class="home-section" aria-labelledby="archive-title">
+    <section class="home-section" id="archive" aria-labelledby="archive-title">
+      <p class="section-kicker">03 / {t("아카이브", "Archive")}</p>
       <h2 id="archive-title">{t("전체 글", "All Posts")}</h2>
-      {en && <p>Posts are listed in their original languages.</p>}
+      <p>{t("부동산 현장 기록부터 해외 프로그램, 웰니스, 지역 커뮤니티에 관한 기존 글까지 모았습니다.", "Browse the full collection, including real estate, international programs, wellness, and local communities. Posts remain in their original languages.")}</p>
       <ul class="post-list">
         {
           posts.map((post) => (
@@ -91,7 +78,7 @@ const featured = [
                 <span>{post.data.author}</span>
                 <span class="dot">&middot;</span>
                 <span>
-                  {new Date(post.data.date).toLocaleDateString("en-US", {
+                  {new Date(post.data.date).toLocaleDateString(t("ko-KR", "en-US"), {
                     year: "numeric", month: "long", day: "numeric",
                   })}
                 </span>
@@ -117,28 +104,31 @@ const featured = [
 </Base>
 
 <style>
-  .home-header { padding-bottom: 2rem; }
-  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .9rem; }
-  nav a, .home-section > ul:not(.post-list) a {
-    color: #a8c4e0;
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-  nav a { font-size: .85rem; }
+  .home-header { padding-bottom: 0; }
+  .brand-row, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }
+  .brand { font-weight: 750; font-size: 1.3rem; letter-spacing: .06em; color: #f3f0e8; }
   .language-link { margin-inline-start: auto; }
-  .home-intro { margin-top: 2rem; }
-  .home-intro p, .home-section > p { color: #b0b0b0; }
-  .home-intro .since { color: #a8c4e0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-  .home-intro h2 { color: #f0f0f0; font-size: clamp(1.5rem, 4.8vw, 2.15rem); line-height: 1.45; margin: .4rem 0 .6rem; }
-  .home-intro p:last-child { font-size: .95rem; }
-  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-  .featured-card { display: flex; flex-direction: column; gap: .3rem; border: 1px solid #464646; border-radius: .35rem; padding: .9rem; }
-  .featured-card span { color: #a8c4e0; font-size: .75rem; }
-  .featured-card strong { color: #f0f0f0; line-height: 1.45; }
-  .home-section { margin-top: 2rem; scroll-margin-top: 1rem; }
-  .home-section h2 { color: #f0f0f0; font-size: 1.2rem; }
-  .home-section > p { font-size: .9rem; }
-  .home-section > ul:not(.post-list) { padding-left: 1.15rem; margin-top: .45rem; }
+  nav { margin-top: .9rem; }
+  nav a, .language-link { color: #b9d0e9; font-size: .88rem; text-underline-offset: .25em; text-decoration: underline; }
+  .home-intro { margin-top: 1.65rem; border: 1px solid #415063; border-radius: .6rem; padding: clamp(1.15rem, 5vw, 2.2rem); background: linear-gradient(132deg, #233245 0%, #19232f 100%); }
+  .home-intro h1 { color: #faf5e9; font-size: clamp(1.8rem, 6vw, 2.9rem); line-height: 1.24; letter-spacing: -.025em; margin: .6rem 0 .85rem; text-wrap: balance; }
+  .since, .section-kicker { color: #bdd3eb; font-size: .74rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; margin: 0; }
+  .lede { color: #dde4ec; font-size: 1rem; line-height: 1.72; margin-block: 0 .85rem; max-width: 48ch; }
+  .byline { color: #bdcad8; font-size: .82rem; margin: 0; }
+  .home-section { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+  .home-section h2 { color: #f3f0e8; font-size: 1.35rem; margin: .35rem 0 .85rem; }
+  .home-section > p:not(.section-kicker) { color: #c7cbd1; font-size: .92rem; }
+  .card-grid, .lens-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .66rem; }
+  .featured-card { display: flex; flex-direction: column; gap: .45rem; padding: .9rem; border: 1px solid #46505c; border-radius: .45rem; background: #20262d; text-decoration: none; }
+  .featured-card:hover, .featured-card:focus-visible { border-color: #bdd3eb; }
+  .featured-card span { color: #bdd3eb; font-size: .74rem; }
+  .featured-card strong { color: #f4f0e8; font-size: .96rem; line-height: 1.43; overflow-wrap: anywhere; }
+  .featured-card small { color: #c7ced7; font-size: .8rem; line-height: 1.55; }
+  .lens-grid { margin: 0; }
+  .lens-grid > div { border-top: 1px solid #46505c; padding: .7rem .1rem; }
+  .lens-grid dt { color: #f3f0e8; font-weight: 650; font-size: .94rem; }
+  .lens-grid dd { color: #c7ced7; margin: .25rem 0 0; font-size: .84rem; line-height: 1.5; }
+  .editorial-note { border-inline-start: 2px solid #9db9d6; padding-inline-start: .75rem; }
   .post-list { margin-top: .7rem; }
-  @media (max-width: 520px) { .featured { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .card-grid, .lens-grid { grid-template-columns: 1fr; } .home-section { margin-top: 1.65rem; } }
 </style>
