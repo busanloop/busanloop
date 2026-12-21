@@ -7,6 +7,10 @@ interface Props {
 
 const { title = "busanloop" } = Astro.props;
 const pageTitle = title === "busanloop" ? title : `${title} — busanloop`;
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isEnglishHome = path === "/en";
+const showNewsletter = path === "" || isEnglishHome || path.startsWith("/posts/");
+const subscribeUrl = "https://page.stibee.com/subscriptions/435548";
 ---
 
 <html lang="en">
@@ -23,7 +27,41 @@ const pageTitle = title === "busanloop" ? title : `${title} — busanloop`;
   <body>
     <div class="container">
       <slot />
+      {showNewsletter && (
+        <section class="newsletter" aria-labelledby="newsletter-title" lang={isEnglishHome ? "en" : "ko"}>
+          <div>
+            <h2 id="newsletter-title">{isEnglishHome ? "BUSAN LOOP Field Notes" : "BUSAN LOOP 현장 노트"}</h2>
+            <p>{isEnglishHome ? "One place I visited and one lesson on how it works, once a month." : "직접 본 공간 한 곳과 운영에서 배운 점 한 가지를 월 1회 전합니다."}</p>
+          </div>
+          <a href={subscribeUrl}>{isEnglishHome ? "Get the field notes" : "현장 노트 받기"}</a>
+        </section>
+      )}
       <footer>&copy; busanloop</footer>
     </div>
   </body>
 </html>
+
+<style>
+  .newsletter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin: 2.5rem 0 1.5rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid #8887;
+  }
+  .newsletter h2 { margin: 0; font-size: 1.15rem; }
+  .newsletter p { margin: .4rem 0 0; }
+  .newsletter a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: .85rem;
+    border: 1px solid currentColor;
+    border-radius: .35rem;
+    font-weight: 600;
+  }
+  .newsletter a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
