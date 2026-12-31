@@ -75,3 +75,77 @@ Building Startup Communities with Techstars.
 2027년 1월, 다시 시작한다.
 
 부산에서, 김현승 (Gray Kim)
+
+
+---
+
+## After Two Years of Forced Rest
+
+On April 1, 2019, I started StartHub.  
+On January 31, 2025, I closed its doors.
+
+Five years and ten months.
+
+On the official certificate of business closure, that time is recorded in just two lines. So much happened between those two lines.
+
+Things had been going downhill ever since my business project in a fishing village failed. I tried everything I could to turn things around, but in the end, I had to stop.
+
+In December 2024, I settled the severance pay for my last employee. The following January, I closed the business.
+
+That was the beginning of two years of forced rest in my life.
+
+Today, I opened Google Calendar, wondering what I had actually done over the past two years.
+
+New York, Tokyo, Singapore, Shanghai, Hangzhou, San Francisco, Shenzhen.
+
+I traveled from city to city, still meeting founders and investors, studying new technologies and industries. I even took part in hackathons alongside aspiring entrepreneurs.
+
+I started learning tennis and made exercise a part of my daily life. I went to the library often, joined book clubs, and built new relationships. I also had more time to eat dinner with my mother.
+
+Then I came across an interesting entry.
+
+January 31, 2025, the day I closed StartHub. The only event on my calendar that day was a Techstars webinar.
+
+Building Startup Communities with Techstars.
+
+Even on the day I closed the company I had built, it seems I was still curious about how to build startup communities.
+
+It made me smile. That was so typical of me.
+
+In July 2026, the court approved my rehabilitation plan.  
+In August, I registered as a sole proprietor.
+
+And still, I took another five months off.
+
+The question I asked myself most often over the past two years was this:
+
+What do I want to spend the rest of my life doing?
+
+For a long time, I was interested in innovations that could change the world. At some point, however, I began to wonder how the people behind those innovations could stay healthy and happy and keep doing their work for years to come.
+
+That naturally drew me toward wellness, community, and the places where people spend their time.
+
+Looking back, I traveled to cities around the world in search of innovation. Perhaps what I needed most on that journey was recovery.
+
+I don't want to romanticize failure.  
+There are many moments I would never want to experience again.
+
+But it is true that, through repeated failures, I have gradually become more resilient.
+
+I used to take on challenges because I believed I could succeed. Now I take them on because I believe I can get back up, even if I fail.
+
+That trust in myself, built over time, is what continues to drive me to take on new challenges.
+
+I am deeply grateful to the family and friends who stood by me over the past two years, to those who generously made time to meet me, and to everyone who continued to believe in my potential.
+
+Today, December 31, 2026.
+
+The final entry on my Google Calendar this year is 'Dinner w Mom.'
+
+Could there be a better way to end the year?
+
+My two years of forced rest come to an end.
+
+In January 2027, I begin again.
+
+From Busan, Hyunseung Kim (Gray Kim)
